@@ -133,4 +133,12 @@ Not ok, but it's correct for linters, avoid it:
 def func(a: int, 
          b: int, 
          c: int) -> None: ...
+
+func(arg1, 
+     'abracadabra abracadabra',
+     'abracadabra abracadabra')
+func(arg1, 
+     'abracadabra abracadabra',
+     'abracadabra abracadabra',
+)
 ```
