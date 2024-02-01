@@ -115,16 +115,16 @@ func(
     'abracadabra abracadabra',
 )
 
-func(arg1, 
+foo_func(arg1, 
     'abracadabra abracadabra',
     'abracadabra abracadabra',
 )
 
-func(arg1, 'abracadabra abracadabra',
+foo_func(arg1, 'abracadabra abracadabra',
     'abracadabra abracadabra',
 )
 
-func(
+foo_func(
     arg1, 
     'abracadabra abracadabra',
     'abracadabra abracadabra',
@@ -138,12 +138,12 @@ def func(a: int,
          b: int, 
          c: int) -> None: ...
 
-func(arg1, 
-     'abracadabra abracadabra',
-     'abracadabra abracadabra')
+bar_func(arg1, 
+         'abracadabra abracadabra',
+         'abracadabra abracadabra')
 
-func(arg1, 
-     'abracadabra abracadabra',
-     'abracadabra abracadabra',
+bar_func(arg1, 
+         'abracadabra abracadabra',
+         'abracadabra abracadabra',
 )
 ```
