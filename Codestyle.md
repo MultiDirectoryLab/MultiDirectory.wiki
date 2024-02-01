@@ -3,7 +3,9 @@
 We use tag style for commits:
 
 `add` or `added` - if you add changes
+
 `refactor` - if you remove or replace existing code
+
 `test` or `tests` - if you write or change test code
 
 After tag, commit message should containg info about your changes.
