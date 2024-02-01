@@ -106,20 +106,24 @@ my_var = somethinglikethis \
     .where(we=domore) \
     .where(we=everdomore)
 
-# mutli argument calls
+# mutli argument pass
 
 func(arg1, 'abracadabra abracadabra')
+
 func(
     arg1, 
     'abracadabra abracadabra',
 )
+
 func(arg1, 
     'abracadabra abracadabra',
     'abracadabra abracadabra',
 )
+
 func(arg1, 'abracadabra abracadabra',
     'abracadabra abracadabra',
 )
+
 func(
     arg1, 
     'abracadabra abracadabra',
@@ -137,6 +141,7 @@ def func(a: int,
 func(arg1, 
      'abracadabra abracadabra',
      'abracadabra abracadabra')
+
 func(arg1, 
      'abracadabra abracadabra',
      'abracadabra abracadabra',
