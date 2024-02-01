@@ -103,6 +103,26 @@ my_var = somethinglikethis \
     .where(we=do_things) \
     .where(we=domore) \
     .where(we=everdomore)
+
+# mutli argument calls
+
+func(arg1, 'abracadabra abracadabra')
+func(
+    arg1, 
+    'abracadabra abracadabra',
+)
+func(arg1, 
+    'abracadabra abracadabra',
+    'abracadabra abracadabra',
+)
+func(arg1, 'abracadabra abracadabra',
+    'abracadabra abracadabra',
+)
+func(
+    arg1, 
+    'abracadabra abracadabra',
+    'abracadabra abracadabra',
+)
 ```
 
 Not ok, but it's correct for linters, avoid it:
