@@ -8,6 +8,8 @@ We use tag style for commits:
 
 `test` or `tests` - if you write or change test code
 
+`fix` or `fixed` - if you fix a bug
+
 After tag, commit message should containg info about your changes.
 
 For example:
@@ -18,13 +20,23 @@ For example:
 
 `refactor: removed headers from bind endpoint`
 
+`fix: headers pass for bind endpoint`
+
 If you change codestyle/linting:
 
-`refactor: linters` or `refactor: codestyle`
+`refactor: linters`, `fix: lint` or `refactor: codestyle`
 
 # Branch name
 
-Should contain info about your changes, with tag, if possible and not complex
+Should contain info about your changes, with tag, if possible and not complex:
+
+`add_new_modify_endpoint`
+
+`fix_a_complex_bug`
+
+`refactor_someexternalservice_wrapper`
+
+`test_someexternalservice_wrapper`
 
 # Codestyle
 
