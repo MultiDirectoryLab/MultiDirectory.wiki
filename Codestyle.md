@@ -88,8 +88,8 @@ def func(
 
 type GenFoo = Generator[int, None, None]
 
-# sqlalchemy statements must be written with a slq-like style, 
-# use `fmt: skip` comment
+# sqlalchemy statements must be written with a sql-like style, 
+# use `fmt: skip` comment to prevent ruff format this code block
 my_var = (
     somethinglikethis
     .where(we=do_things)
@@ -116,7 +116,6 @@ await session.execute(
 
 func(arg1, 'abracadabra abracadabra')
 
-# 
 func(
     arg1, 
     'abracadabra abracadabra',
