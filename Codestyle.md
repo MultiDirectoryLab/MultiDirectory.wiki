@@ -97,6 +97,9 @@ my_var = (
     .where(we=everdomore)
 ) # fmt: skip
 
+# if query fits 79 lines, leave it be
+await session.execute(select(Foo).where(we=do_things))
+
 await session.execute(
     select(Foo)
     .where(we=do_things)
