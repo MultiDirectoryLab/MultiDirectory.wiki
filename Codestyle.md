@@ -40,8 +40,8 @@ Should contain info about your changes, with tag, if possible and not complex:
 
 # Codestyle
 
-1. We use isort to sort imports, config is in [pyproject.toml](https://github.com/MultifactorLab/MultiDirectory/blob/main/pyproject.toml)
-2. MyPy, Flake8 and Pycodestyle uses configs from repo
+1. We use ruff rules to sort imports, config is in [pyproject.toml](https://github.com/MultifactorLab/MultiDirectory/blob/main/pyproject.toml)
+2. MyPy and Ruff uses configs from repo
 3. Avoid `filter`, `lambda`, replace it with list comprehensions
 ```py
 list(filter(lambda x: x % 2 == 0, range(10)))
