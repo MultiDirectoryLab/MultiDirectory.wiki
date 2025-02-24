@@ -57,82 +57,68 @@ list(filter(lambda x: x % 2 == 0, range(10)))
 1. We use 79 length rows, all developers have different monitors, and review will be much easier from browser, so its important. If row is less than 79 chars, this is a priority to keep it untouched, if row is too complex, for e.g. double-tripple dict-list comprehension, its ok to make line breaks
 2. Line break style on functions and methos, funcs declarations:
 
-Ok:
+## Format style
+### Ruff
+**Use ruff for code formatting.**
+```sh
+ruff format
+```
+### For vscode, you can use following settings
+`.vscode/settings.json`
+```json
+{
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+    },
+    "editor.defaultFormatter": "charliermarsh.ruff"
+}
+```
 
 ```py
-def func(
-    a: int, 
-    b: int, 
-    c: int) -> None: ...
-
+# long return annotation
 def func(
     a: int, 
     b: int, 
     c: int,
-) -> None: ...
+) -> Generator[int, None, None]: ...
 
-# long return annotation
-def func(a: int, b: int, c: int) -> \
-    int | None: ...
+# if annotation is too big, decompose it to a type variable
 
-def func(a: int, b: int, c: int) -> Generator[
-    int, None, None]: ...
+type GenFoo = Generator[int, None, None]
 
-# long term statements
-my_var = (
-    somethinglikethis
-    .where(we=do_things)
-    .where(we=domore)
-    .where(we=everdomore))
-
+# sqlalchemy statements must be written with a slq-like style, 
+# use `fmt: skip` comment
 my_var = (
     somethinglikethis
     .where(we=do_things)
     .where(we=domore)
     .where(we=everdomore)
-)
+) # fmt: skip
 
-func(
-    somethinglikethis
+await session.execute(
+    select(Foo)
+    .where(we=do_things)
+) # fmt: skip
+
+await session.execute(
+    select(Foo)
     .where(we=do_things)
     .where(we=domore)
-    .where(we=everdomore),
-)
-
-func((
-    somethinglikethis
-    .where(we=do_things)
-    .where(we=domore)
-    .where(we=everdomore)
-))
-
-# It's ok, but examples above are more readable
-my_var = somethinglikethis.where(
-    we=do_things).where(
-    we=domore).where(
-    we=everdomore)
-
-# It's ok, but please, try to use bracket-style
-my_var = somethinglikethis \
-    .where(we=do_things) \
-    .where(we=domore) \
-    .where(we=everdomore)
+    .where(or_(
+        we=everdomore,
+        do=more,
+    ))
+) # fmt: skip
 
 # mutli argument pass
 
 func(arg1, 'abracadabra abracadabra')
 
+# 
 func(
     arg1, 
-    'abracadabra abracadabra',
-)
-
-foo_func(arg1, 
-    'abracadabra abracadabra',
-    'abracadabra abracadabra',
-)
-
-foo_func(arg1, 'abracadabra abracadabra',
     'abracadabra abracadabra',
 )
 
@@ -140,22 +126,5 @@ foo_func(
     arg1, 
     'abracadabra abracadabra',
     'abracadabra abracadabra',
-)
-```
-
-Not ok, but it's correct for linters, avoid it:
-
-```py
-def func(a: int, 
-         b: int, 
-         c: int) -> None: ...
-
-bar_func(arg1, 
-         'abracadabra abracadabra',
-         'abracadabra abracadabra')
-
-bar_func(arg1, 
-         'abracadabra abracadabra',
-         'abracadabra abracadabra',
 )
 ```
