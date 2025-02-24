@@ -38,6 +38,13 @@ Should contain info about your changes, with tag, if possible and not complex:
 
 `test_someexternalservice_wrapper`
 
+# Poetry
+
+add sort plugin if you add dependencies
+```sh
+poetry self add poetry-plugin-sort
+```
+
 # Codestyle
 
 1. We use ruff rules to sort imports, config is in [pyproject.toml](https://github.com/MultifactorLab/MultiDirectory/blob/main/pyproject.toml)
