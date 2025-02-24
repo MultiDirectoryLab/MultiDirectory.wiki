@@ -75,7 +75,7 @@ ruff format
     "editor.defaultFormatter": "charliermarsh.ruff"
 }
 ```
-
+### Code examples
 ```py
 # long return annotation
 def func(
